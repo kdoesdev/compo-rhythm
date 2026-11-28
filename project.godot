@@ -47,7 +47,7 @@ folder_colors={
 "res://data/": "blue",
 "res://entities/": "orange",
 "res://environment/": "green",
-"res://scriptss/": "red",
+"res://scripts/": "red",
 "res://sound/": "purple",
 "res://systems/": "pink",
 "res://test/": "gray",
