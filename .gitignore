@@ -18,6 +18,7 @@ mono_crash.*.json
 
 # IDE-specific ignores
 .vs/
+*.pdb
 .vs/code
 .vscode/
 .idea/
