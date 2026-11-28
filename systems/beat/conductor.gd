@@ -28,6 +28,7 @@ signal song_started
 signal time_changed(new_time : float, delta_seconds : float)
 signal section_changed(new_section : String, section_index : int)
 signal event_added(event : BeatEvent)
+signal event_finished(event : BeatEvent, result : RuleSet.EventResult, delta : float)
 
 class EventTiming:
 	func update_telegraph(alpha : float, raw_ms : float):
@@ -183,15 +184,14 @@ func add_event_to_track(timing : float, note : Variant) -> BeatEvent:
 	return event
 
 func attempt_events():
-	for events_at_time in _timings:
-		if _timings[events_at_time]._status != RuleSet.WindowStatus.OPEN:
+	for timing in _timings:
+		if _timings[timing]._status != RuleSet.WindowStatus.OPEN:
 			continue
 			
-		var timing_result : RuleSet.EventResult = get_timing_result(events_at_time)
-		for beat_event in _timings.get(events_at_time).events as Array[BeatEvent]:
-			beat_event.result.emit(beat_event, timing_result)
-			_timings.erase(events_at_time)
-	
+		var timing_result : RuleSet.EventResult = get_timing_result(timing)
+		for beat_event in _timings.get(timing).events as Array[BeatEvent]:
+			_finish_event(beat_event, timing, timing_result)
+			
 			#var track_name : String = Conductor.track_names.get(beat_event.note['track'])
 			#var sound : AudioStreamWAV = load("res://sound/songs/" + track_name + ".wav")
 			#var player : AudioStreamPlayer = AudioStreamPlayer.new()
@@ -234,8 +234,7 @@ func process_beat():
 		event_timing.update_status(new_status)
 		if (new_status == RuleSet.WindowStatus.CLOSED && time_diff_ms > 0):
 			for event in event_timing.events:
-				event.result.emit(event, RuleSet.EventResult.MISSED)
-				_timings.erase(timing)
+				_finish_event(event, timing, RuleSet.EventResult.MISSED)
 				#sound_hit_player.stream = sound_missed
 				sound_hit_player.play()
 
@@ -326,3 +325,8 @@ func update_beat_timings(delta : float):
 		_timings.erase(time)
 		_timings.get_or_add(new_time, timing)
 	print("new timings: ", _timings)
+	
+func _finish_event(event : BeatEvent, timing : float, timing_result : RuleSet.EventResult):
+	event.result.emit(event, timing_result)
+	event_finished.emit(event, timing_result, get_time_diff_ms(timing))
+	_timings.erase(timing)

@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c052od2agyo8b"]
+
+[ext_resource type="Script" uid="uid://cjt2meokfrvss" path="res://ui/hud/flow_state_visual.gd" id="1_5sqa3"]
+
+[node name="FlowState" type="Control" unique_id=899796036]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_5sqa3")
+
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1407857689]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_bottom = 0.73600006
+grow_horizontal = 2
+
+[node name="FlowBar" type="ProgressBar" parent="ReferenceRect" unique_id=3732749]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -250.0
+offset_top = 25.0
+offset_right = 250.0
+offset_bottom = 52.0
+grow_horizontal = 2
+max_value = 2.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="ReferenceRect" unique_id=194955857]
+layout_mode = 0
+offset_left = -22.0
+offset_top = 1.0
+offset_right = 18.0
+offset_bottom = 24.0
+text = "FLOW"
