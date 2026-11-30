@@ -12,7 +12,7 @@ var track_names : Dictionary[int, String]
 var track_fx : Dictionary[int, int]
 var wants_fx : Dictionary[int, bool]
 
-# [delta, time]
+# [name, time]
 var section_times : Dictionary[StringName, int]
 
 var _current_section_start : int = 0
@@ -129,20 +129,20 @@ func meta_event(event, _track):
 		return
 	var marker_name : StringName = event['data']
 	
-	print(marker_name)
-	
 	if marker_name.contains('Section'):
 		
 		# scenario: resetting to previous section start immediatly triggers its marker
 		if marker_name == _current_section:
 			return
-		
+		 
 		var delta : int = event['delta']
-		print("next section delta: " + str(delta))
-		print("next section time: " + str(_current_section_start + delta))
 		
-		if delta == 0:
+		if _section_index == 0:
 			want_next_section = true
+			
+		# TODO: fix bug where seeking back in time retriggers markers older than that time
+		if _current_section && section_times[marker_name] <= section_times[_current_section]:
+			return
 		
 		if want_next_section:
 			_current_section = marker_name
@@ -150,11 +150,13 @@ func meta_event(event, _track):
 			_section_index += 1
 			section_changed.emit(_current_section, _section_index)
 			want_next_section = false
+			print("next section delta: " + str(delta))
+			print("next section time: " + str(_current_section_start + delta))
 		else:
 			var seconds_per_tick : float = float(midi.tempo) / midi.division / 1000000.0;
 			var prev_time : float = float(_current_section_start) * seconds_per_tick
 			
-			print("setting time: " + str(prev_time) + " section : " +  _current_section, "index: ", _section_index)
+			print("setting time: " + str(prev_time) + ", section : " +  _current_section, ", index: ", _section_index)
 			var delta_seconds : float = delta * seconds_per_tick
 			update_beat_timings(-delta_seconds)
 			time_changed.emit(prev_time, -delta_seconds)
@@ -337,9 +339,14 @@ func update_beat_timings(delta : float):
 		var timing : EventTiming = _timings[time]
 		_timings.erase(time)
 		_timings.get_or_add(new_time, timing)
-	print("new timings: ", _timings)
 	
 func _finish_event(event : BeatEvent, timing : float, timing_result : RuleSet.EventResult):
 	event.result.emit(event, timing_result)
 	event_finished.emit(event, timing_result, get_time_diff_ms(timing))
 	_timings.erase(timing)
+	
+func unlock_section(section : int):
+	# Currently only the next section is supported for unlock
+	assert(section == _section_index + 1)
+	
+	want_next_section = true	

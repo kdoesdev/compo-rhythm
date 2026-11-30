@@ -3,12 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://dif2dsqo04tmk" path="res://entities/player/player_character.tscn" id="6_3dxm6"]
 [ext_resource type="PackedScene" uid="uid://5k2xvjhvmdnx" path="res://ui/hud/hud.tscn" id="6_lgr22"]
 [ext_resource type="PackedScene" uid="uid://bkumi1yk5hym2" path="res://environment/floor.tscn" id="7_lgr22"]
-[ext_resource type="Resource" uid="uid://carf6vtf81m66" path="res://data/entity/entity_spec_basic_humanoid.tres" id="8_20pc6"]
 [ext_resource type="Script" uid="uid://tencdc1hbf0f" path="res://systems/entity/entity_spawn_spec.gd" id="9_20pc6"]
 [ext_resource type="Resource" uid="uid://bb2f6fn7i3wbo" path="res://data/entity/entity_spec_basic_humanoid_no_combo.tres" id="10_20pc6"]
 [ext_resource type="Script" uid="uid://bc242o0adstvm" path="res://systems/entity/entity_spawner.gd" id="10_wkp8b"]
 [ext_resource type="Script" uid="uid://bn6m4hepmufrh" path="res://systems/entity/event_entity_spec.gd" id="11_5vvyt"]
 [ext_resource type="PackedScene" uid="uid://b8l4ac8wswerd" path="res://ui/timing/track_visualiser.tscn" id="11_20pc6"]
+[ext_resource type="PackedScene" uid="uid://dydp8mfuubvtp" path="res://debug/debug_song_details_visual.tscn" id="11_c2ibq"]
 [ext_resource type="Shader" uid="uid://df2saaiw7soxu" path="res://common/effects/film_grain.gdshader" id="11_c6i3y"]
 [ext_resource type="PackedScene" uid="uid://c052od2agyo8b" path="res://ui/hud/flow_state_visual.tscn" id="12_5vvyt"]
 
@@ -24,14 +24,22 @@ script = ExtResource("9_20pc6")
 entity_specs = Array[ExtResource("11_5vvyt")]([ExtResource("10_20pc6"), ExtResource("10_20pc6"), ExtResource("10_20pc6")])
 metadata/_custom_type_script = "uid://tencdc1hbf0f"
 
-[sub_resource type="Resource" id="Resource_yp32j"]
+[sub_resource type="Resource" id="Resource_wkp8b"]
 script = ExtResource("9_20pc6")
-entity_specs = Array[ExtResource("11_5vvyt")]([ExtResource("10_20pc6"), ExtResource("8_20pc6")])
+entity_specs = Array[ExtResource("11_5vvyt")]([ExtResource("10_20pc6"), ExtResource("10_20pc6")])
+empty_grants_next_section = true
 metadata/_custom_type_script = "uid://tencdc1hbf0f"
 
 [sub_resource type="Resource" id="Resource_20pc6"]
 script = ExtResource("9_20pc6")
-entity_specs = Array[ExtResource("11_5vvyt")]([ExtResource("10_20pc6")])
+entity_specs = Array[ExtResource("11_5vvyt")]([ExtResource("10_20pc6"), ExtResource("10_20pc6")])
+empty_grants_next_section = true
+metadata/_custom_type_script = "uid://tencdc1hbf0f"
+
+[sub_resource type="Resource" id="Resource_c6i3y"]
+script = ExtResource("9_20pc6")
+entity_specs = Array[ExtResource("11_5vvyt")]([ExtResource("10_20pc6"), ExtResource("10_20pc6")])
+empty_grants_next_section = true
 metadata/_custom_type_script = "uid://tencdc1hbf0f"
 
 [sub_resource type="Gradient" id="Gradient_20pc6"]
@@ -107,7 +115,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7419996, 0, 2.8630972)
 script = ExtResource("10_wkp8b")
 spawn_spec = Dictionary[int, ExtResource("9_20pc6")]({
 0: SubResource("Resource_8tfyd"),
-1: SubResource("Resource_yp32j")
+3: SubResource("Resource_wkp8b")
 })
 metadata/_custom_type_script = "uid://bc242o0adstvm"
 
@@ -115,7 +123,7 @@ metadata/_custom_type_script = "uid://bc242o0adstvm"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98119617, -9.536743e-07, -12.332122)
 script = ExtResource("10_wkp8b")
 spawn_spec = Dictionary[int, ExtResource("9_20pc6")]({
-0: SubResource("Resource_8tfyd")
+2: SubResource("Resource_20pc6")
 })
 metadata/_custom_type_script = "uid://bc242o0adstvm"
 
@@ -123,7 +131,7 @@ metadata/_custom_type_script = "uid://bc242o0adstvm"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.704, 0, 11.665)
 script = ExtResource("10_wkp8b")
 spawn_spec = Dictionary[int, ExtResource("9_20pc6")]({
-0: SubResource("Resource_20pc6")
+1: SubResource("Resource_c6i3y")
 })
 metadata/_custom_type_script = "uid://bc242o0adstvm"
 
@@ -147,5 +155,7 @@ offset_top = 650.0
 offset_right = -502.0
 offset_bottom = 650.24
 rotation = -1.5707964
+
+[node name="DebugSongDetailsVisual" parent="." unique_id=397375110 instance=ExtResource("11_c2ibq")]
 
 [editable path="NavigationRegion3D/Area3D"]

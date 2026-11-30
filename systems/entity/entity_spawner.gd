@@ -37,6 +37,8 @@ func _spawn_next():
 	var section_entities : EntitySpawnSpec = spawn_spec[section_cached]
 
 	if section_entities.entity_specs.size() <= spawned_index + 1:
+		if section_entities.empty_grants_next_section:
+			Conductor.unlock_section(section_cached + 1)
 		return
 
 	spawned_index += 1

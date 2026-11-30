@@ -46,6 +46,7 @@ folder_colors={
 "res://addons/": "yellow",
 "res://common/": "purple",
 "res://data/": "blue",
+"res://debug/": "red",
 "res://entities/": "orange",
 "res://environment/": "green",
 "res://scripts/": "red",
