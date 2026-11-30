@@ -50,6 +50,27 @@ var bpm : float
 
 func _ready():
 	
+	Main.state_changed.connect(_main_state_changed)
+
+func _main_state_changed(new_state : MainGame.GameState):
+	match new_state:
+		MainGame.GameState.SETUP:
+			_setup()
+			await get_tree().create_timer(1.0).timeout
+			Main.ready_to_play()
+		MainGame.GameState.PLAY:
+			play()
+			song_started.emit()
+	
+		MainGame.GameState.FINISH:
+			stop()
+
+
+func _process(_delta: float) -> void:
+	process_beat()
+
+func _setup():
+	
 	midi = song_spec.midi
 	
 	var stream_synced := AudioStreamSynchronized.new()
@@ -62,8 +83,6 @@ func _ready():
 		stream_synced.set_sync_stream_volume(i, -80)
 	
 	main_track.stream = stream_synced
-	
-	await get_tree().create_timer(1).timeout
 	
 	assert(midi.format == 1)
 	
@@ -104,12 +123,6 @@ func _ready():
 	link_audio_stream_player([main_track])
 	note.connect(note_event)
 	meta.connect(meta_event)
-	play()
-	song_started.emit()
-
-
-func _process(_delta: float) -> void:
-	process_beat()
 
 func meta_event(event, _track):
 	if event['subtype'] != 6:

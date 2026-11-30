@@ -25,6 +25,7 @@ driver/output_latency=10
 
 Conductor="*uid://dry8gufuf4jb"
 RuleSet="*uid://bomv4sd3jago7"
+Main="*uid://cs7ur432qjm7v"
 
 [debug_draw_3d]
 

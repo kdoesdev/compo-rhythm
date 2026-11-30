@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://oynmr6lxwidd"]
 
-[ext_resource type="Script" uid="uid://cs7ur432qjm7v" path="res://systems/world/main.gd" id="1_fos0i"]
-[ext_resource type="PackedScene" uid="uid://dry8gufuf4jb" path="res://systems/beat/conductor.tscn" id="5_fos0i"]
 [ext_resource type="PackedScene" uid="uid://dif2dsqo04tmk" path="res://entities/player/player_character.tscn" id="6_3dxm6"]
 [ext_resource type="PackedScene" uid="uid://5k2xvjhvmdnx" path="res://ui/hud/hud.tscn" id="6_lgr22"]
 [ext_resource type="PackedScene" uid="uid://bkumi1yk5hym2" path="res://environment/floor.tscn" id="7_lgr22"]
+[ext_resource type="Resource" uid="uid://carf6vtf81m66" path="res://data/entity/entity_spec_basic_humanoid.tres" id="8_20pc6"]
 [ext_resource type="Script" uid="uid://tencdc1hbf0f" path="res://systems/entity/entity_spawn_spec.gd" id="9_20pc6"]
 [ext_resource type="Resource" uid="uid://bb2f6fn7i3wbo" path="res://data/entity/entity_spec_basic_humanoid_no_combo.tres" id="10_20pc6"]
 [ext_resource type="Script" uid="uid://bc242o0adstvm" path="res://systems/entity/entity_spawner.gd" id="10_wkp8b"]
@@ -25,6 +24,11 @@ script = ExtResource("9_20pc6")
 entity_specs = Array[ExtResource("11_5vvyt")]([ExtResource("10_20pc6"), ExtResource("10_20pc6"), ExtResource("10_20pc6")])
 metadata/_custom_type_script = "uid://tencdc1hbf0f"
 
+[sub_resource type="Resource" id="Resource_yp32j"]
+script = ExtResource("9_20pc6")
+entity_specs = Array[ExtResource("11_5vvyt")]([ExtResource("10_20pc6"), ExtResource("8_20pc6")])
+metadata/_custom_type_script = "uid://tencdc1hbf0f"
+
 [sub_resource type="Resource" id="Resource_20pc6"]
 script = ExtResource("9_20pc6")
 entity_specs = Array[ExtResource("11_5vvyt")]([ExtResource("10_20pc6")])
@@ -43,10 +47,6 @@ shader_parameter/pixel = 5.0
 shader_parameter/pallete = SubResource("GradientTexture1D_fpfj3")
 
 [node name="Main" type="Node" unique_id=1939485485]
-script = ExtResource("1_fos0i")
-
-[node name="conductor" parent="." unique_id=1406137218 instance=ExtResource("5_fos0i")]
-script = null
 
 [node name="CharacterBody3D" parent="." unique_id=1841788958 instance=ExtResource("6_3dxm6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.092427, 0.1767695, -1.7245574)
@@ -106,7 +106,8 @@ transform = Transform3D(0.8660254, -0.06534828, -0.49571127, 0.48952383, 0.31270
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7419996, 0, 2.8630972)
 script = ExtResource("10_wkp8b")
 spawn_spec = Dictionary[int, ExtResource("9_20pc6")]({
-0: SubResource("Resource_8tfyd")
+0: SubResource("Resource_8tfyd"),
+1: SubResource("Resource_yp32j")
 })
 metadata/_custom_type_script = "uid://bc242o0adstvm"
 
