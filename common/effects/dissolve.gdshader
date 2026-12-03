@@ -1,5 +1,5 @@
 shader_type spatial;
-//render_mode unshaded;
+#include "displace.gdshaderinc"
 
 uniform float t = -.0;
 uniform vec3 albedo : source_color = vec3(1.0);
@@ -11,9 +11,14 @@ uniform vec3 burn_color : source_color = vec3(1.0);
 uniform vec3 impact_position;
 varying vec3 world_pos;
 
+uniform float custom_displace = 0;
+uniform bool use_custom_displace = false;
+
+
 void vertex() {
 	// Calculate the world position of the vertex
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	VERTEX = displace_vertex(MODEL_MATRIX, VERTEX, use_custom_displace, custom_displace);
 }
 
 void fragment() {

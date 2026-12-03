@@ -3,10 +3,12 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_oj3tl"]
 size = Vector3(10, 0.5, 10)
 
-[sub_resource type="BoxMesh" id="BoxMesh_ryoud"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1eb4u"]
+albedo_color = Color(0.09019608, 0.039215688, 0.011764706, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ryoud"]
-albedo_color = Color(0, 0.101960786, 0, 1)
+[sub_resource type="BoxMesh" id="BoxMesh_ryoud"]
+material = SubResource("StandardMaterial3D_1eb4u")
+size = Vector3(10, 0.5, 10)
 
 [node name="StaticBody3D" type="StaticBody3D" unique_id=1595563047]
 collision_layer = 3
@@ -16,6 +18,4 @@ collision_mask = 3
 shape = SubResource("BoxShape3D_oj3tl")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=1795663882]
-transform = Transform3D(10, 0, 0, 0, 0.5, 0, 0, 0, 10, 0, 0, 0)
 mesh = SubResource("BoxMesh_ryoud")
-surface_material_override/0 = SubResource("StandardMaterial3D_ryoud")

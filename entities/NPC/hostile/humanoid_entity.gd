@@ -83,6 +83,9 @@ func _process(delta: float) -> void:
 	
 	material.set_shader_parameter('alphas', alphas)
 	material.set_shader_parameter('ring_count', alphas.size())
+	
+	var dissolve_mat := mesh.get_active_material(0) as ShaderMaterial
+	dissolve_mat.set_shader_parameter("custom_displace", telegraph_intensity / 10)
 
 func entity_sight_updated(entity: Node3D, can_see: bool):
 	if !can_see:

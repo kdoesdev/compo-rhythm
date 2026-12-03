@@ -17,6 +17,7 @@ song_spec = ExtResource("3_qtmfa")
 
 [node name="MainTrack" type="AudioStreamPlayer" parent="." unique_id=40932846]
 stream = SubResource("AudioStreamSynchronized_brquv")
+bus = &"MainTrack"
 
 [node name="Metronome" type="AudioStreamPlayer" parent="." unique_id=1850760269]
 stream = ExtResource("3_x67ht")

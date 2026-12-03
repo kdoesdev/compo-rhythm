@@ -11,14 +11,14 @@ config_version=5
 [application]
 
 config/name="BebopRhythm"
-run/main_scene="res://Main.tscn"
+run/main_scene="uid://brmcg0m582841"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=240
 config/icon="res://ui/timing/icon.svg"
 
 [audio]
 
-buses/default_bus_layout=""
+buses/default_bus_layout="uid://mvs5hnjdnak0"
 driver/output_latency=10
 
 [autoload]
@@ -26,6 +26,7 @@ driver/output_latency=10
 Conductor="*uid://dry8gufuf4jb"
 RuleSet="*uid://bomv4sd3jago7"
 Main="*uid://cs7ur432qjm7v"
+TrackAnalyzer="*uid://rwfdgpyn57lb"
 
 [debug_draw_3d]
 
@@ -98,3 +99,10 @@ move_left={
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+
+[shader_globals]
+
+sound_magnitude={
+"type": "float",
+"value": 0.0
+}

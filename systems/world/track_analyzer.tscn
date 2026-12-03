@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://rwfdgpyn57lb"]
+
+[ext_resource type="Script" uid="uid://cpsmx6pianjj" path="res://systems/world/track_analyzer.gd" id="1_wllpg"]
+
+[node name="TrackAnalyzer" type="Node" unique_id=293084088]
+script = ExtResource("1_wllpg")
