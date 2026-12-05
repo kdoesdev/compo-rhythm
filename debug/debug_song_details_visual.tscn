@@ -28,3 +28,7 @@ horizontal_alignment = 2
 [node name="SectionIndex" type="Label" parent="VBoxContainer" unique_id=1486967476]
 layout_mode = 2
 horizontal_alignment = 2
+
+[node name="GameState" type="Label" parent="VBoxContainer" unique_id=1417806515]
+layout_mode = 2
+horizontal_alignment = 2

@@ -2,6 +2,8 @@ extends Node
 
 @onready var section_label : Label = $VBoxContainer/Section
 @onready var section_index_label: Label = $VBoxContainer/SectionIndex
+@onready var game_state_label: Label = $VBoxContainer/GameState
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,5 +13,6 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	section_label.text = "Section: " + Conductor._current_section
-	section_index_label.text = "SectionIdx : " + str(Conductor._section_index)
+	section_index_label.text = "SectionIdx: " + str(Conductor._section_index)
+	game_state_label.text = "GameState: " + str(Main._game_state)
 	pass
