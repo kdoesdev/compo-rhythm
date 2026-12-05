@@ -15,7 +15,7 @@ func _ready() -> void:
 	Conductor.event_finished.connect(process_event_finish)
 	pass # Replace with function body.
 
-func process_event_finish(event : BeatEvent, result : RuleSet.EventResult, delta : float):
+func process_event_finish(_event : BeatEvent, result : RuleSet.EventResult, delta : float):
 	delta = abs(delta)
 	var flow_change := delta * delta_to_flow
 	
@@ -28,5 +28,5 @@ func process_event_finish(event : BeatEvent, result : RuleSet.EventResult, delta
 		
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass

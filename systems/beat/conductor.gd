@@ -61,9 +61,9 @@ func _main_state_changed(new_state : MainGame.GameState):
 		MainGame.GameState.PLAY:
 			play()
 			song_started.emit()
-	
 		MainGame.GameState.FINISH:
-			stop()
+			pause()
+
 
 
 func _process(_delta: float) -> void:
@@ -123,6 +123,9 @@ func _setup():
 	link_audio_stream_player([main_track])
 	note.connect(note_event)
 	meta.connect(meta_event)
+	
+func _reset():
+	pass
 
 func meta_event(event, _track):
 	if event['subtype'] != 6:
@@ -164,10 +167,10 @@ func meta_event(event, _track):
 			set_current_time(prev_time)
 
 func note_event(event, _track):
-	var note : int = event['note']
+	var new_note : int = event['note']
 	var layer := int(event['track'])
 	
-	if note == 0 && event['subtype'] == MIDI_MESSAGE_NOTE_OFF:
+	if new_note == 0 && event['subtype'] == MIDI_MESSAGE_NOTE_OFF:
 		
 		pop_fx(layer)
 		return
@@ -190,11 +193,11 @@ func add_event(event: BeatEvent):
 	_timings[event.time].events.append(event)
 	event_added.emit(event)
 
-func add_event_to_track(timing : float, note : Variant) -> BeatEvent:
+func add_event_to_track(timing : float, new_note : Variant) -> BeatEvent:
 
 	if get_state() == 2 || get_current_time() <= 0:
 		return
-	var event : BeatEvent = BeatEvent.create(timing, note)
+	var event : BeatEvent = BeatEvent.create(timing, new_note)
 	add_event(event)
 	return event
 
@@ -214,17 +217,17 @@ func attempt_events():
 			#player.stream = sound
 			#player.finished.connect(player.queue_free)
 			
-			var note : Variant = beat_event.note
-			var layer := int(note['track'])
+			var new_note : Variant = beat_event.note
+			var layer := int(new_note['track'])
 			
 			match timing_result:
 				RuleSet.EventResult.PERFECT:
 					sound_hit_player.play()
-					if note['note'] == 0:
+					if new_note['note'] == 0:
 						try_fx(layer)
 				RuleSet.EventResult.GOOD:
 					sound_hit_player.play()
-					if note['note'] == 0:
+					if new_note['note'] == 0:
 						try_fx(layer)
 				RuleSet.EventResult.MISSED:
 					sound_hit_player.play()
@@ -315,7 +318,7 @@ func pop_fx(track : int, pop_all : bool = false):
 		track_fx[track] = 0
 	else:
 		track_fx[track] -= 1
-		track_fx[track] == max(track_fx[track], 0)
+		track_fx[track] = max(track_fx[track], 0)
 		
 	if track_fx[track] == 0:
 		var synced := main_track.stream as AudioStreamSynchronized

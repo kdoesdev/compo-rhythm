@@ -2,7 +2,9 @@ extends RefCounted
 
 class_name BeatEvent
 
+@warning_ignore("unused_signal")
 signal result(event : BeatEvent, result : RuleSet.EventResult)
+@warning_ignore("unused_signal")
 signal update(event : BeatEvent, status : RuleSet.WindowStatus)
 
 # The when of this events validity, in practice it is this +- the timing window
@@ -13,8 +15,8 @@ var note : Variant
 var telegraph_alpha_raw : float = 0
 var telegraph_alpha : float = 0
 
-static func create(time : float, note : Variant) -> BeatEvent:
+static func create(at_time : float, new_note : Variant) -> BeatEvent:
 	var instance : BeatEvent = BeatEvent.new()
-	instance.time = time
-	instance.note = note
+	instance.time = at_time
+	instance.new_note = new_note
 	return instance

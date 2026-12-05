@@ -18,7 +18,7 @@ func _ready() -> void:
 		for event in timing.events:
 			visulise_event(event)
 		
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	for event in events:
 		var visual := events.get(event) as BeatEventVisual
 		update_position(event, visual)
@@ -60,6 +60,6 @@ func show_result(event : BeatEvent, result : RuleSet.EventResult):
 	finished_events.erase(event)
 	event_visual.queue_free()
 
-func update_time(new_time : float, delta : float):
+func update_time(_new_time : float, delta : float):
 	for event in finished_events:
 		event.time += delta
