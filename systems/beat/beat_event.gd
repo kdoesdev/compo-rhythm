@@ -18,5 +18,5 @@ var telegraph_alpha : float = 0
 static func create(at_time : float, new_note : Variant) -> BeatEvent:
 	var instance : BeatEvent = BeatEvent.new()
 	instance.time = at_time
-	instance.new_note = new_note
+	instance.note = new_note
 	return instance
