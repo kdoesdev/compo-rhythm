@@ -6,6 +6,8 @@ uniform float wave_scale : hint_range(0.0f, 10.0f) = 1.0f;
 
 global uniform float sound_magnitude;
 uniform vec3 sound_magnitude_intensity = vec3(1.f, 1.f, 1.f);
+uniform bool displace_base = true;
+uniform bool wave_displace_base = true;
 
 vec3 displace_vertex(mat4 model_matrix, vec3 vertex, bool custom_displace, float displace)
 {
@@ -15,20 +17,14 @@ vec3 displace_vertex(mat4 model_matrix, vec3 vertex, bool custom_displace, float
         length(model_matrix[2].xyz)
 	);
     vec3 pos = vertex;
-    float displacement = sin((pos.x + pos.z) * wave_scale + (TIME + pos.x) * 2.0f * PI * wave_speed) * wave_height;
-    pos.xz += displacement / object_scale.xz;
+    float wave_displacement = sin((pos.x + pos.z) * wave_scale + (TIME + pos.x) * 2.0f * PI * wave_speed) * wave_height;
+	wave_displacement *= wave_displace_base ? 1.f : clamp(pos.y, 0.f, 1.f);
+    pos.xz += wave_displacement;
 	
-	if (pos.y > 0.f)
-	{
-		if (custom_displace)
-		{
-			pos.y += displace / object_scale.y * pos.y * 10.f;
-		}
-		else
-		{
-			pos.xyz *= 1.f + (sound_magnitude_intensity  * sound_magnitude / object_scale.xyz);
-		}
-	}
+
+	vec3 sound_displacement = sound_magnitude_intensity * (custom_displace ? displace : sound_magnitude);
+	sound_displacement *= displace_base ? 1.f : clamp(pos.y, 0.f, 1.f);
+	pos.xyz += normalize(pos.xyz) * sound_displacement;
     
     return pos;
 }

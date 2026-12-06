@@ -7,13 +7,16 @@
 [ext_resource type="Texture2D" uid="uid://c46xvf1efpphd" path="res://common/effects/perlin_noise.png" id="4_0xwtn"]
 [ext_resource type="Shader" uid="uid://cmpw4drab6xew" path="res://common/effects/telegraph_radial.gdshader" id="6_71oa4"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_w1wmy"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_71oa4"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("3_71oa4")
 shader_parameter/wave_speed = 0.5
 shader_parameter/wave_height = 0.02
 shader_parameter/wave_scale = 1.0
+shader_parameter/sound_magnitude_intensity = Vector3(1, 1, 1)
+shader_parameter/displace_base = false
+shader_parameter/wave_displace_base = true
 shader_parameter/t = 0.0
 shader_parameter/albedo = Color(1, 1, 1, 1)
 shader_parameter/noise_tex = ExtResource("4_0xwtn")
@@ -25,9 +28,9 @@ shader_parameter/impact_position = Vector3(0.5, 0.965, 0)
 shader_parameter/custom_displace = 0.0
 shader_parameter/use_custom_displace = true
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_71oa4"]
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_0xwtn"]
 resource_local_to_scene = true
-material = SubResource("ShaderMaterial_w1wmy")
+material = SubResource("ShaderMaterial_71oa4")
 height = 1.8
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wrc7e"]
@@ -53,7 +56,7 @@ mesh = NodePath("Dissolvable")
 
 [node name="Dissolvable" parent="." unique_id=1344224893 instance=ExtResource("2_h4g5p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-mesh = SubResource("CapsuleMesh_71oa4")
+mesh = SubResource("CapsuleMesh_0xwtn")
 
 [node name="Sight" parent="." unique_id=1165751035 instance=ExtResource("2_4dqoh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)

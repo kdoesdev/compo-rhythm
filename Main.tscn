@@ -65,6 +65,8 @@ shader_parameter/wave_speed = 0.5
 shader_parameter/wave_height = 0.02
 shader_parameter/wave_scale = 1.0
 shader_parameter/sound_magnitude_intensity = Vector3(1, 1, 1)
+shader_parameter/displace_base = true
+shader_parameter/wave_displace_base = true
 shader_parameter/albedo = Color(0, 0, 0, 1)
 
 [sub_resource type="PrismMesh" id="PrismMesh_5vvyt"]
@@ -117,7 +119,7 @@ transform = Transform3D(7.4606056, 0, 0, 0, 13.224001, 0, 0, 0, 19.109594, 10.89
 transform = Transform3D(0.76057726, 0, 0, 0, 5.1017094, 0, 0, 0, 10.186598, 0.26617467, -3.833792e-06, 0.9427702)
 
 [node name="StreetLamp" parent="NavigationRegion3D" unique_id=2135845231 instance=ExtResource("5_j4qnp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.56728, 0, -1.2021692)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1371226, 0, -1.062)
 
 [node name="StreetLamp3" parent="NavigationRegion3D" unique_id=1316090954 instance=ExtResource("5_j4qnp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.525385, 0, -1.0620897)

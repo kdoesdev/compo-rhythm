@@ -9,7 +9,6 @@ ambient_light_sky_contribution = 0.0
 ambient_light_energy = 0.05
 reflected_light_source = 2
 glow_enabled = true
-fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.60445905, 0.50804436, 0.6550812, 1)
 fog_light_energy = 0.24
