@@ -10,6 +10,7 @@ shader = ExtResource("1_bt2hf")
 shader_parameter/wave_speed = 0.5
 shader_parameter/wave_height = 0.02
 shader_parameter/wave_scale = 1.0
+shader_parameter/sound_magnitude_intensity = Vector3(0, 0, 0)
 shader_parameter/albedo = Color(0, 0.14509805, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ryoud"]

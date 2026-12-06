@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ykdd8okck8s8"]
+
+[ext_resource type="Shader" uid="uid://bqkcji76oki6k" path="res://common/effects/displace.gdshader" id="1_51k63"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oj3tl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_50qai"]
+render_priority = 0
+shader = ExtResource("1_51k63")
+shader_parameter/wave_speed = 0.5
+shader_parameter/wave_height = 0.02
+shader_parameter/wave_scale = 1.0
+shader_parameter/sound_magnitude_intensity = Vector3(1, 1, 1)
+shader_parameter/albedo = Color(0, 0.14509805, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ryoud"]
+material = SubResource("ShaderMaterial_50qai")
+
+[node name="Graybox" type="StaticBody3D" unique_id=1595563047]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=805644967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_oj3tl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=1795663882]
+mesh = SubResource("BoxMesh_ryoud")

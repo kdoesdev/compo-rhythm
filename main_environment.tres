@@ -1,0 +1,20 @@
+[gd_resource type="Environment" format=3 uid="uid://cp2wp7cubd4wl"]
+
+[resource]
+background_mode = 3
+background_color = Color(0.2784314, 0.12156863, 0, 1)
+background_energy_multiplier = 0.11
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.05
+reflected_light_source = 2
+glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.60445905, 0.50804436, 0.6550812, 1)
+fog_light_energy = 0.24
+fog_sun_scatter = 0.1
+fog_density = 1.0
+fog_sky_affect = 0.361
+volumetric_fog_density = 0.03
+volumetric_fog_albedo = Color(0.6039216, 0.50980395, 0.654902, 1)
