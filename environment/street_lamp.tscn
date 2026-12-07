@@ -7,9 +7,20 @@
 height = 6.694336
 radius = 0.3
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_cfw54"]
-top_radius = 0.12
-bottom_radius = 0.12
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ig71v"]
+render_priority = 0
+shader = ExtResource("1_mld8l")
+shader_parameter/wave_speed = 0.5
+shader_parameter/wave_height = 0.02
+shader_parameter/wave_scale = 1.0
+shader_parameter/sound_magnitude_intensity = Vector3(1, 0, 1)
+shader_parameter/displace_base = false
+shader_parameter/wave_displace_base = false
+shader_parameter/albedo = Color(0, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fpfj3"]
+material = SubResource("ShaderMaterial_ig71v")
+radius = 0.2
 height = 7.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mld8l"]
@@ -45,7 +56,7 @@ size = Vector3(0.5, 0.5, 0.5)
 
 [node name="StreetLamp" type="Node3D" unique_id=2135845231 node_paths=PackedStringArray("lights")]
 script = ExtResource("2_pnud1")
-lights = [NodePath("MeshInstance3D2/MeshInstance3D/MeshInstance3D2/OmniLight3D"), NodePath("MeshInstance3D2/SpotLight3D")]
+lights = [NodePath("MeshInstance3D2/LampHead/LampHeadInverted/OmniLight3D"), NodePath("MeshInstance3D2/SpotLight3D")]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2095143530]
 transform = Transform3D(1, 3.105881e-22, -7.1054274e-15, 7.1054274e-15, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1.9539925e-14, 8.111954, -0.00420475)
@@ -57,25 +68,27 @@ shape = SubResource("CylinderShape3D_41lsh")
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1772834419]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.465509, 0)
 layers = 2
-mesh = SubResource("CylinderMesh_cfw54")
+mesh = SubResource("CapsuleMesh_fpfj3")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D2" unique_id=1711154811]
+[node name="LampHead" type="MeshInstance3D" parent="MeshInstance3D2" unique_id=1711154811]
 transform = Transform3D(1, 1.7484555e-07, 0, -1.7484555e-07, 1, 0, 0, 0, 1, 0, 4.012773, 0)
 layers = 2
 transparency = 0.63
 gi_mode = 0
 mesh = SubResource("BoxMesh_qnq4k")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D2/MeshInstance3D" unique_id=1968214408]
+[node name="LampHeadInverted" type="MeshInstance3D" parent="MeshInstance3D2/LampHead" unique_id=1968214408]
 layers = 2
 transparency = 0.38
 gi_mode = 0
 mesh = SubResource("BoxMesh_bt2hf")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="MeshInstance3D2/MeshInstance3D/MeshInstance3D2" unique_id=341941858]
+[node name="OmniLight3D" type="OmniLight3D" parent="MeshInstance3D2/LampHead/LampHeadInverted" unique_id=341941858]
 transform = Transform3D(1, 7.642742e-15, -1.7484555e-07, 1.7484555e-07, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.920398e-09, -0.010983467, -0.012279987)
 light_color = Color(1, 0.60784316, 0, 1)
 light_cull_mask = 4293918722
+shadow_enabled = true
+shadow_caster_mask = 4294967293
 omni_range = 2.443
 
 [node name="SpotLight3D" type="SpotLight3D" parent="MeshInstance3D2" unique_id=2059406795]
@@ -83,5 +96,7 @@ transform = Transform3D(1, 3.105881e-22, -7.1054274e-15, 7.1054274e-15, -4.37113
 light_color = Color(1, 0.60784316, 0, 1)
 light_energy = 8.735
 light_cull_mask = 4294967293
+shadow_enabled = true
+shadow_caster_mask = 4294967293
 spot_range = 20.939
 spot_angle = 49.77

@@ -18,7 +18,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if randf() > 0.95:
+	if randf() > 0.98:
 		var magnitude = minf(TrackAnalyzer.magnitude * displacement_intensity, 1.0) 
 		
 		for i in range(0, lights.size()):

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bx07fqttcpv6" path="res://systems/beat/conductor.gd" id="1_dbxwv"]
 [ext_resource type="AudioStream" uid="uid://s87cvcol08ys" path="res://sound/effect/beat_missed.wav" id="3_brquv"]
-[ext_resource type="Resource" uid="uid://b5jmemy4ui2s7" path="res://sound/songs/theme_01/song_spec_theme_01.tres" id="3_qtmfa"]
+[ext_resource type="Resource" uid="uid://cnkm1dms4sfbo" path="res://sound/songs/theme_02/song_spec_theme_02.tres" id="3_qtmfa"]
 [ext_resource type="AudioStream" uid="uid://b1cbkpwqahma7" path="res://systems/beat/Perc_MetronomeQuartz_hi.wav" id="3_x67ht"]
 [ext_resource type="Script" uid="uid://dpes0xc1mj66k" path="res://systems/beat/metronome.gd" id="4_x67ht"]
 [ext_resource type="AudioStream" uid="uid://dxhtyxi04jqhr" path="res://sound/songs/swinglounge/swing_lounge_click.wav" id="7_brquv"]
