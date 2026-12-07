@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SongSpec" format=3 uid="uid://cnkm1dms4sfbo"]
+
+[ext_resource type="AudioStream" uid="uid://csk4jbmtt1xtv" path="res://sound/songs/theme_02/theme_02.wav" id="1_q4oe5"]
+[ext_resource type="MidiResource" uid="uid://b4eu4ry8po43" path="res://sound/songs/theme_02/theme_02.mid" id="2_4qdr1"]
+[ext_resource type="Script" uid="uid://bl5jl44d7aqaw" path="res://scripts/song_spec.gd" id="3_u6gbn"]
+
+[resource]
+script = ExtResource("3_u6gbn")
+base_track = ExtResource("1_q4oe5")
+midi = ExtResource("2_4qdr1")
+metadata/_custom_type_script = "uid://bl5jl44d7aqaw"
