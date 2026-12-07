@@ -254,7 +254,6 @@ func process_beat():
 			for event in event_timing.events:
 				_finish_event(event, timing, RuleSet.EventResult.MISSED)
 				#sound_hit_player.stream = sound_missed
-				sound_hit_player.play()
 
 func get_timing_result(timing : float) -> RuleSet.EventResult:
 	var time_diff_ms : float = abs(get_time_diff_ms(timing))
