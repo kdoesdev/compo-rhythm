@@ -52,6 +52,8 @@ func show_status(event : BeatEvent, status : RuleSet.WindowStatus):
 	event_visual.show_status(status)
 
 func show_result(event : BeatEvent, result : RuleSet.EventResult):
+	if !events.has(event):
+		return
 	var event_visual : BeatEventVisual = events.get(event)
 	event_visual.show_result(result)
 	events.erase(event)
