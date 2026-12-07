@@ -2,7 +2,7 @@ extends Node
 
 @export var bus_layout : AudioBusLayout
 
-var magnitude : float = 0
+static var magnitude : float = 0
 
 var analyzer : AudioEffectSpectrumAnalyzerInstance
 
@@ -21,6 +21,5 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var magnitude_lr : Vector2 = analyzer.get_magnitude_for_frequency_range(frequency_range.x, frequency_range.y, analyzer.MAGNITUDE_MAX)
 	var target_magnitude : float = (magnitude_lr.x + magnitude_lr.y) / 2 * amplifier
-	print(magnitude)
 	magnitude = lerp(magnitude, target_magnitude, 0.2)
 	RenderingServer.global_shader_parameter_set('sound_magnitude', magnitude)
