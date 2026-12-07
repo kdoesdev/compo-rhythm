@@ -23,4 +23,3 @@ func _process(delta: float) -> void:
 		
 		for i in range(0, lights.size()):
 			lights[i].light_energy = energies[i] * (1 -  magnitude)
-			print(lights[i].light_energy)
