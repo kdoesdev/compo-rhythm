@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b351y01skoq38"]
+
+[ext_resource type="PackedScene" uid="uid://h1p3ejv7v8jx" path="res://environment/graybox.tscn" id="1_h271w"]
+[ext_resource type="Script" uid="uid://dihfk5qf7lu32" path="res://environment/displace_angle.gd" id="2_xjjyq"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_41lsh"]
+top_radius = 2.0
+bottom_radius = 2.0
+height = 0.1
+
+[node name="Clock" type="Node3D" unique_id=1623597768]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=400572060]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_41lsh")
+
+[node name="LittleHand" parent="MeshInstance3D" unique_id=1595563047 instance=ExtResource("1_h271w")]
+transform = Transform3D(0.14127421, 0, 0, 0, -4.371139e-08, 0.23275194, 0, -1, -1.0173911e-08, -0.0017047524, 2.2156858e-10, 0.005068898)
+
+[node name="BigHand" parent="MeshInstance3D" unique_id=2033922180 instance=ExtResource("1_h271w")]
+transform = Transform3D(0.08540657, -0.44496286, -4.3952418e-16, -1.0003183e-09, -7.258815e-08, 0.2327519, -0.022884624, -1.6606232, -1.0173908e-08, -0.0017047524, 2.2156858e-10, 0.005068898)
+
+[node name="DisplaceAngle" type="Node" parent="." unique_id=1414516375 node_paths=PackedStringArray("nodes")]
+script = ExtResource("2_xjjyq")
+nodes = {
+NodePath("../MeshInstance3D/LittleHand"): 1.0,
+NodePath("../MeshInstance3D/BigHand"): 5.0
+}
+axis_alpha = Vector3(0, 0, 1)
+angle_diff_min = -3.0
+angle_diff_max = 3.0
+metadata/_custom_type_script = "uid://dihfk5qf7lu32"
