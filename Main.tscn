@@ -134,9 +134,6 @@ transform = Transform3D(-1.9151888e-07, 0, -4.4120846, 0, 12.556806, 0, 4.38144,
 [node name="Graybox13" parent="NavigationRegion3D" unique_id=731414822 instance=ExtResource("4_c6i3y")]
 transform = Transform3D(2.8366601, 0, 0, 0, 12.556805, 0, 2.6618361e-14, 0, 4.412084, -8.726159, -3.833792e-06, -5.8463116)
 
-[node name="StreetLamp" parent="NavigationRegion3D" unique_id=2135845231 instance=ExtResource("5_j4qnp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1371226, 0, -1.062)
-
 [node name="StreetLamp2" parent="NavigationRegion3D" unique_id=820409057 instance=ExtResource("5_j4qnp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0600986, 0, -3.860797)
 

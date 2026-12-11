@@ -7,6 +7,7 @@ var energies : Array[float]
 
 var light_scale : float = 1
 var displacement_intensity : float = 10
+@export var minimum_relative_energy : float = 0.5
 
 
 # Called when the node enters the scene tree for the first time.
@@ -22,4 +23,4 @@ func _process(delta: float) -> void:
 		var magnitude = minf(TrackAnalyzer.magnitude * displacement_intensity, 1.0) 
 		
 		for i in range(0, lights.size()):
-			lights[i].light_energy = energies[i] * (1 -  magnitude)
+			lights[i].light_energy = maxf(energies[i] * (1 -  magnitude), energies[i] * minimum_relative_energy)
