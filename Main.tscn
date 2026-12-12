@@ -144,7 +144,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8213463, 0, -13.954322)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.318434, 0, -21.498623)
 
 [node name="EntitySpawner" type="Node3D" parent="." unique_id=1461737268]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7419996, 0, 2.8630972)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.028083, 0, 1.8472075)
 script = ExtResource("10_wkp8b")
 spawn_spec = Dictionary[int, ExtResource("9_20pc6")]({
 0: SubResource("Resource_8tfyd")

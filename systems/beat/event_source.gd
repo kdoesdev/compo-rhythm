@@ -64,7 +64,9 @@ func queue_events():
 		notes = _get_notes_from_midi()
 	
 	for note in notes:
-		time = note["time"] if note.has('time') else time + (note['delta'] / 1000)
+		time = note["time"] if note.has('time') else time + (note['delta'] * 60 / Conductor.bpm  / 1000)
+		if note['subtype'] != MIDI_MESSAGE_NOTE_ON:
+			continue
 		var event : BeatEvent = Conductor.add_event_to_track(time, note)
 		assert(event)
 		
@@ -106,5 +108,5 @@ func get_combo_from_main_midi(notes : Array[Variant]) -> Array[Variant]:
 	
 func _get_next_beat() -> float:
 	var current_beat : float = Conductor.get_current_time() * Conductor.bpm / 60
-	var next_beat : float = Conductor.get_current_time() + (4 - fmod(current_beat, 4)) * 60 / Conductor.bpm
+	var next_beat : float = Conductor.get_current_time() + (Conductor.time_signature.x - fmod(current_beat, Conductor.time_signature.x)) * 60 / Conductor.bpm
 	return next_beat

@@ -12,8 +12,9 @@ func get_notes() -> Array[Variant]:
 
 	if !midi:
 		return notes
-
+	print(Conductor.bpm)
 	for event in midi.tracks[0]['events']:
-		if event['type'] == 'note' && event['subtype'] == 8:
+		if event['type'] == 'note':
+			# force copy so original is unaffected
 			notes.append(event)
 	return notes

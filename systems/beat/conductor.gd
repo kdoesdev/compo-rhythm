@@ -47,6 +47,7 @@ class EventTiming:
 var _timings : Dictionary[float, EventTiming]
 
 var bpm : float
+var time_signature : Vector2
 
 func _ready():
 	
@@ -88,21 +89,28 @@ func _setup():
 	
 	if midi.format != 1:
 		return
-	
-	#print(midi.tracks)
+
 	var section_time : int = 0
+	var found_signature = false
 	for track in midi.get_tracks():
 		# first track contains song meta
 		# set the tempo (plugin currently fails to do this for you)
 		if track['events'][0]['track'] == 0:
 			for event in track["events"]:
-				match event['subtype']:
+				var event_subtype : int = event['subtype']
+				match event_subtype:
 					81:
 						midi.set_tempo(event['data'])
 					6:
 						var delta : int = event['delta']
 						section_time += delta
 						section_times.get_or_add(event['data'], section_time)
+					88:
+						var delta : int = event['delta']
+						section_time += delta
+						if !found_signature:
+							found_signature = true
+							_signature_event(event)
 			continue
 			
 		# Note events won't contain the track name
@@ -115,6 +123,8 @@ func _setup():
 	
 	bpm = 60000000.0/Conductor.midi.tempo
 	bpm = ceil(bpm) if is_equal_approx(bpm, ceil(bpm)) else bpm
+
+	print(time_signature)
 	
 	# link the AudioStreamPlayer in your scene
 	# that contains the music associated with the midi
@@ -128,7 +138,24 @@ func _reset():
 	pass
 
 func meta_event(event, _track):
+	
+	match event['subtype']:
+		6:
+			_marker_event(event)
+		88:
+			_signature_event(event)
+			
+func _signature_event(event : Variant):
+	var data = event['data']
+	var numerator : int = data['numerator']
+	var denominator : int = data['denominator']
+	time_signature = Vector2(numerator, denominator)
+
+	
+			
+func _marker_event(event : Variant):
 	if event['subtype'] != 6:
+		assert(false)
 		return
 	var marker_name : StringName = event['data']
 	
