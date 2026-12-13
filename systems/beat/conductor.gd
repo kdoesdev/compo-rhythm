@@ -1,4 +1,4 @@
-extends MidiPlayer
+extends Node
 
 @onready var main_track : AudioStreamPlayer = $MainTrack
 @onready var sound_hit_player : AudioStreamPlayer = $EventResultSound
@@ -6,7 +6,12 @@ extends MidiPlayer
 
 @export var song_spec : SongSpec = null
 
-var track_names : Dictionary[int, String]
+var player : SongPlayer = null
+
+func get_section_idx() -> int:
+	return _section_index
+
+var want_next_section : bool = false
 
 # [track, fx_stack_count]
 var track_fx : Dictionary[int, int]
@@ -15,14 +20,11 @@ var wants_fx : Dictionary[int, bool]
 # [name, time]
 var section_times : Dictionary[StringName, int]
 
+var track_names : Dictionary[int, String]
+
 var _current_section_start : int = 0
 var _current_section : StringName
 var _section_index : int = 0
-
-func get_section_idx() -> int:
-	return _section_index
-
-var want_next_section : bool = false
 
 signal song_started
 signal time_changed(new_time : float, delta_seconds : float)
@@ -56,23 +58,34 @@ func _ready():
 func _main_state_changed(new_state : MainGame.GameState):
 	match new_state:
 		MainGame.GameState.SETUP:
-			_setup()
 			await get_tree().create_timer(1.0).timeout
-			Main.ready_to_play()
+			if player:
+				Main.ready_to_play()
 		MainGame.GameState.PLAY:
-			play()
+			player.play()
 			song_started.emit()
 		MainGame.GameState.FINISH:
-			pause()
+			player.pause()
+			player.stop()
 
 
 
 func _process(_delta: float) -> void:
 	process_beat()
 
-func _setup():
+
+func setup(new_spec : SongSpec):
 	
-	midi = song_spec.midi
+	song_spec = new_spec
+	
+	if player:
+		player.queue_free()
+	
+	player = SongPlayer.new()
+	player.init(new_spec)
+	add_child(player)
+	
+	player.midi = song_spec.midi
 	
 	var stream_synced := AudioStreamSynchronized.new()
 	stream_synced.stream_count = song_spec.layers.size() + 1
@@ -85,14 +98,14 @@ func _setup():
 	
 	main_track.stream = stream_synced
 	
-	assert(midi.format == 1)
+	assert(player.midi.format == 1)
 	
-	if midi.format != 1:
+	if player.midi.format != 1:
 		return
 
 	var section_time : int = 0
 	var found_signature = false
-	for track in midi.get_tracks():
+	for track in player.midi.get_tracks():
 		# first track contains song meta
 		# set the tempo (plugin currently fails to do this for you)
 		if track['events'][0]['track'] == 0:
@@ -100,7 +113,7 @@ func _setup():
 				var event_subtype : int = event['subtype']
 				match event_subtype:
 					81:
-						midi.set_tempo(event['data'])
+						player.midi.set_tempo(event['data'])
 					6:
 						var delta : int = event['delta']
 						section_time += delta
@@ -112,27 +125,29 @@ func _setup():
 							found_signature = true
 							_signature_event(event)
 			continue
+		
+			# Note events won't contain the track name
+			# So match it to the track number in advance
+			var track_meta = track["events"][0]
+			if track_meta["type"] == "meta":
+				track_names.get_or_add(track_meta["track"], track_meta["data"])
+				track_fx.get_or_add(track_meta["track"], 0)
+				wants_fx.get_or_add(track_meta["track"], false)
 			
-		# Note events won't contain the track name
-		# So match it to the track number in advance
-		var track_meta = track["events"][0]
-		if track_meta["type"] == "meta":
-			track_names.get_or_add(track_meta["track"], track_meta["data"])
-			track_fx.get_or_add(track_meta["track"], 0)
-			wants_fx.get_or_add(track_meta["track"], false)
 	
-	bpm = 60000000.0/Conductor.midi.tempo
+	bpm = 60000000.0/player.midi.tempo
 	bpm = ceil(bpm) if is_equal_approx(bpm, ceil(bpm)) else bpm
-
 	print(time_signature)
 	
+
 	# link the AudioStreamPlayer in your scene
 	# that contains the music associated with the midi
 	# NOTE: this must be an array, you can link multiple ASPs or one as
 	# shown below and they will all sync with playback of the MIDI
-	link_audio_stream_player([main_track])
-	note.connect(note_event)
-	meta.connect(meta_event)
+	player.link_audio_stream_player([main_track])
+
+	player.note.connect(note_event)
+	player.meta.connect(meta_event)
 	
 func _reset():
 	pass
@@ -183,7 +198,7 @@ func _marker_event(event : Variant):
 			print("next section delta: " + str(delta))
 			print("next section time: " + str(_current_section_start + delta))
 		else:
-			var seconds_per_tick : float = float(midi.tempo) / midi.division / 1000000.0;
+			var seconds_per_tick : float = float(player.midi.tempo) / player.midi.division / 1000000.0;
 			var prev_time : float = float(_current_section_start) * seconds_per_tick
 			
 			print("setting time: " + str(prev_time) + ", section : " +  _current_section, ", index: ", _section_index)
@@ -191,7 +206,7 @@ func _marker_event(event : Variant):
 			update_beat_timings(-delta_seconds)
 			time_changed.emit(prev_time, -delta_seconds)
 			main_track.seek(prev_time)
-			set_current_time(prev_time)
+			player.set_current_time(prev_time)
 
 func note_event(event, _track):
 	var new_note : int = event['note']
@@ -213,6 +228,12 @@ func note_event(event, _track):
 
 func get_queued_events() -> Dictionary[float, EventTiming]:
 	return _timings
+	
+func get_current_time() -> float:
+	return player.get_current_time()
+	
+func get_notes_in_range(start_time : float, end_time : float) -> Array[Variant]:
+	return player.get_notes_in_range(start_time, end_time)
 
 # The timing track is an updatable list of ACTIVE beat events
 func add_event(event: BeatEvent):
@@ -222,7 +243,7 @@ func add_event(event: BeatEvent):
 
 func add_event_to_track(timing : float, new_note : Variant) -> BeatEvent:
 
-	if get_state() == 2 || get_current_time() <= 0:
+	if player.get_state() == 2 || player.get_current_time() <= 0:
 		return
 	var event : BeatEvent = BeatEvent.create(timing, new_note)
 	add_event(event)
@@ -260,7 +281,6 @@ func attempt_events():
 					sound_hit_player.play()
 					duck_fx(layer)
 					
-			#player.play()
 
 func process_beat():
 	for timing in _timings:
@@ -295,7 +315,7 @@ func get_beat_status(event_beat : float) -> RuleSet.WindowStatus:
 	return get_beat_status_from_ms(time_diff_ms)
 
 func get_time_diff_ms(event_beat: float) -> float:
-	return (event_beat - get_current_time()) * 1000
+	return (event_beat - player.get_current_time()) * 1000
 
 func get_beat_status_from_ms(time_diff_ms : float) -> RuleSet.WindowStatus:
 	if abs(time_diff_ms) <= RuleSet.window_open_ms:

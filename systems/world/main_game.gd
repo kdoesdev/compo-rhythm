@@ -38,9 +38,8 @@ func _move_to_state(new_state : GameState):
 		GameState.FINISH:
 			return_to_main_menu()
 
-
-	
-	
+func choose_song(spec : SongSpec):
+	Conductor.setup(spec)
 	
 func go_to_level():
 	assert(_game_state == GameState.MAIN_MENU)

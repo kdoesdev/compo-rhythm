@@ -15,7 +15,7 @@ func _process(_delta: float) -> void:
 	# next mix window (~11ms at the default 44100 Hz mix rate) due to Godot's
 	# audio mix buffer. Precise audio scheduling is requested in
 	# https://github.com/godotengine/godot-proposals/issues/1151.
-	var time : float = Conductor.current_time + (_cached_latency / 1000)
+	var time : float = Conductor.get_current_time() + (_cached_latency / 1000)
 	var curr_beat : float = time * Conductor.bpm / 60
 	if floor(curr_beat) > floor(_last_beat):
 		play()

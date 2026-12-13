@@ -1,0 +1,14 @@
+[remap]
+
+importer="com.nlaha.godotmidi"
+type="MidiResource"
+uid="uid://dqsjeqvrh78tf"
+path="res://.godot/imported/7.mid-2b3232f97fa8dcacc8144a398d3f29ab.res"
+
+[deps]
+
+source_file="res://sound/songs/7.mid"
+dest_files=["res://.godot/imported/7.mid-2b3232f97fa8dcacc8144a398d3f29ab.res"]
+
+[params]
+

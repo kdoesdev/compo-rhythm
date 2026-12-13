@@ -244,6 +244,6 @@ angle_diff_max = 2.0
 metadata/_custom_type_script = "uid://dihfk5qf7lu32"
 
 [node name="Clock" parent="Lighting" unique_id=1623597768 instance=ExtResource("18_kjvhd")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.8666306, 9.260547, -5.5836153)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.7523282, 9.260547, -5.5836153)
 
 [editable path="NavigationRegion3D/Area3D"]

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BeatCombo" format=3 uid="uid://blx3uv567obb7"]
+
+[ext_resource type="MidiResource" uid="uid://dqsjeqvrh78tf" path="res://sound/songs/7.mid" id="1_5517r"]
+[ext_resource type="Script" uid="uid://dj75fgx5drx3u" path="res://systems/beat/beat_combo.gd" id="2_0ux2v"]
+
+[resource]
+script = ExtResource("2_0ux2v")
+midi = ExtResource("1_5517r")
+metadata/_custom_type_script = "uid://dj75fgx5drx3u"
