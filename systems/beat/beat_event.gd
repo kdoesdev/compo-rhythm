@@ -3,7 +3,7 @@ extends RefCounted
 class_name BeatEvent
 
 @warning_ignore("unused_signal")
-signal result(event : BeatEvent, result : RuleSet.EventResult)
+signal result(event : BeatEvent, result : RuleSet.EventResult, delta : float)
 @warning_ignore("unused_signal")
 signal update(event : BeatEvent, status : RuleSet.WindowStatus)
 

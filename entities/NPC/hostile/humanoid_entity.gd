@@ -20,14 +20,22 @@ extends EventSource
 var time_locked_on : float = 0
 
 var is_alive : bool = true
+@export var die_on_finish : bool = true
 
+@export var needs_target : bool = true
 var target : Node3D = null
 var poi : Vector3
 
 func _ready() -> void:
+	super()
 	poi = body.global_position
 	nav_agent.path_desired_distance = 0.5
 	nav_agent.target_desired_distance = 4
+
+func init(entity_spec : EventEntitySpec):
+	super(entity_spec)
+	needs_target = entity_spec.target_required
+	die_on_finish = entity_spec.die_on_finish
 
 func _physics_process(delta: float) -> void:
 	
@@ -37,7 +45,7 @@ func _physics_process(delta: float) -> void:
 	DebugDraw3D.draw_sphere(poi, 0.5, Color.YELLOW)
 	
 	look_at_target()
-	if target:
+	if not needs_target || target:
 		time_locked_on += delta
 		if time_locked_on >= lock_on_time && events.is_empty():
 			queue_events()
@@ -112,7 +120,7 @@ func hit():
 func destroy():
 	queue_free()
 
-func process_beat_event(event : BeatEvent, result : RuleSet.EventResult):
-	super(event, result)
-	if events.is_empty() && result != RuleSet.EventResult.MISSED:
+func process_beat_event(event : BeatEvent, result : RuleSet.EventResult, delta : float):
+	super(event, result, delta)
+	if events.is_empty() && die_on_finish:
 		hit()

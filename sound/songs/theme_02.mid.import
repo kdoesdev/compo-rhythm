@@ -1,0 +1,14 @@
+[remap]
+
+importer="com.nlaha.godotmidi"
+type="MidiResource"
+uid="uid://csarjc4rosjck"
+path="res://.godot/imported/theme_02.mid-d37422d2830644bd61be1df2670ae3dd.res"
+
+[deps]
+
+source_file="res://sound/songs/theme_02.mid"
+dest_files=["res://.godot/imported/theme_02.mid-d37422d2830644bd61be1df2670ae3dd.res"]
+
+[params]
+

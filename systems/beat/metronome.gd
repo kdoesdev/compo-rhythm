@@ -8,7 +8,7 @@ var _cached_latency: float = AudioServer.get_output_latency()
 
 
 func _process(_delta: float) -> void:
-	if Main._game_state != Main.GameState.PLAY:
+	if not Conductor.playing:
 		return
 
 	# Note that this implementation is flawed since every tick is rounded to the
@@ -16,7 +16,7 @@ func _process(_delta: float) -> void:
 	# audio mix buffer. Precise audio scheduling is requested in
 	# https://github.com/godotengine/godot-proposals/issues/1151.
 	var time : float = Conductor.get_current_time() + (_cached_latency / 1000)
-	var curr_beat : float = time * Conductor.bpm / 60
+	var curr_beat : float = time * Conductor.get_bpm() / 60
 	if floor(curr_beat) > floor(_last_beat):
 		play()
 	_last_beat = curr_beat

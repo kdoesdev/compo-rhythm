@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://h8g54g46q31k"]
+
+[ext_resource type="Script" uid="uid://d1ihicoivqqiu" path="res://ui/timing/calibrate_offset_visual.gd" id="1_krwsl"]
+
+[node name="CalibrateOffsetVisual" type="Control" unique_id=1173037013]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_krwsl")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1165041681]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="offset" type="Label" parent="HBoxContainer" unique_id=77117327]
+layout_mode = 2
+text = "Offset: "
+
+[node name="ms" type="Label" parent="HBoxContainer" unique_id=1807457080]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2022386993]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -276.0
+offset_right = 150.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1804773687]
+layout_mode = 2
+
+[node name="Accept" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1503679821]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Accept" unique_id=293306883]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Apply offset"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cancel" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1007149592]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Cancel" unique_id=1859078860]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Cancel"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Accept" to="." method="_on_accept_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Cancel" to="." method="_on_cancel_pressed"]

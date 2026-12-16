@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bp4q71ncnjn48"]
+
+[ext_resource type="Script" uid="uid://iilviohproc2" path="res://entities/NPC/hostile/humanoid_entity.gd" id="1_lgsfw"]
+[ext_resource type="PackedScene" uid="uid://d0jud1gwvjjkp" path="res://entities/NPC/hostile/dissolvable.tscn" id="2_1igua"]
+[ext_resource type="Shader" uid="uid://c80s3p4vesk83" path="res://common/effects/dissolve.gdshader" id="3_ovvi6"]
+[ext_resource type="Texture2D" uid="uid://c46xvf1efpphd" path="res://common/effects/perlin_noise.png" id="4_k03ss"]
+[ext_resource type="PackedScene" uid="uid://c16r7urmci7tf" path="res://systems/senses/sense_sight.tscn" id="5_xw63q"]
+[ext_resource type="Shader" uid="uid://cmpw4drab6xew" path="res://common/effects/telegraph_radial.gdshader" id="6_fw0hn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lgsfw"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_ovvi6")
+shader_parameter/wave_speed = 0.5
+shader_parameter/wave_height = 0.02
+shader_parameter/wave_scale = 1.0
+shader_parameter/sound_magnitude_intensity = Vector3(1, 1, 1)
+shader_parameter/displace_base = false
+shader_parameter/wave_displace_base = true
+shader_parameter/t = 0.0
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/noise_tex = ExtResource("4_k03ss")
+shader_parameter/noise_scale = 1.0
+shader_parameter/burn_size = 0.12999999709424
+shader_parameter/burn_emissive = 11.1999997720096
+shader_parameter/burn_color = Color(1, 0, 0, 1)
+shader_parameter/impact_position = Vector3(0.5, 0.965, 0)
+shader_parameter/custom_displace = 0.0
+shader_parameter/use_custom_displace = true
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1igua"]
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_lgsfw")
+height = 1.8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wrc7e"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("6_fw0hn")
+shader_parameter/strength = 1.0000000475
+shader_parameter/inner_color = Color(0, 0.92941177, 0, 1)
+shader_parameter/outer_color = Color(1, 0.36078432, 0, 1)
+shader_parameter/alphas = PackedFloat32Array()
+shader_parameter/ring_count = 8
+shader_parameter/ring_width = 0.01200000056999999
+shader_parameter/ring_offset = 0.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_41lsh"]
+resource_local_to_scene = true
+material = SubResource("ShaderMaterial_wrc7e")
+size = Vector2(5, 5)
+
+[node name="HostileHumanoid" type="CharacterBody3D" unique_id=1808762767 node_paths=PackedStringArray("mesh")]
+script = ExtResource("1_lgsfw")
+mesh = NodePath("Dissolvable")
+
+[node name="Dissolvable" parent="." unique_id=1344224893 instance=ExtResource("2_1igua")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_1igua")
+
+[node name="Sight" parent="." unique_id=1165751035 instance=ExtResource("5_xw63q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+fov = 360.0
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=535924759]
+avoidance_enabled = true
+radius = 1.0
+use_3d_avoidance = true
+
+[node name="Telegraph" type="MeshInstance3D" parent="." unique_id=694122613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("PlaneMesh_41lsh")
+
+[connection signal="entity_sight_updated" from="Sight" to="." method="entity_sight_updated"]
+[connection signal="velocity_computed" from="NavigationAgent3D" to="." method="on_velocity_computed"]

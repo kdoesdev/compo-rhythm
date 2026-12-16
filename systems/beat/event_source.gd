@@ -12,6 +12,8 @@ var is_active : bool = false
 
 var is_ready : bool = false
 
+var spec : EventEntitySpec = null
+
 # eases in and out based on closeness to a beat
 @export var telegraph_intensity : float = 0
 
@@ -22,8 +24,8 @@ var is_ready : bool = false
 signal finished
 
 func _ready() -> void:
-	set_process(true)
-	process_mode = PROCESS_MODE_ALWAYS
+	if not is_ready && combo:
+		is_ready = true
 	
 func _process(delta: float) -> void:
 	var new_intensity : float = 0
@@ -32,13 +34,14 @@ func _process(delta: float) -> void:
 	
 	telegraph_intensity = new_intensity
 
-func init(spec : EventEntitySpec):
+func init(entity_spec : EventEntitySpec):
+	assert(not spec)
+	spec = entity_spec
 	combo = spec.combo
 	is_ready = true
-	# process_mode = PROCESS_MODE_PAUSABLE
 
-func process_beat_event(event : BeatEvent, result : RuleSet.EventResult):
-	print("processing beat event, result: ",  RuleSet.EventResult.keys()[result])
+func process_beat_event(event : BeatEvent, result : RuleSet.EventResult, delta : float):
+	print("processing beat event, result: ",  RuleSet.EventResult.keys()[result], ", delta: ", delta)
 	events.erase(event)
 	if events.is_empty() && result != RuleSet.EventResult.MISSED:
 		finished.emit()
@@ -56,7 +59,7 @@ func queue_events():
 	
 	if combo:
 		notes = _get_notes_from_combo()
-		time = _get_next_beat()
+		time = _get_next_time()
 		
 		# in case of bad starting delta
 		notes[0]['delta'] = 0
@@ -64,9 +67,14 @@ func queue_events():
 		notes = _get_notes_from_midi()
 	
 	for note in notes:
-		time = note["time"] if note.has('time') else time + (note['delta'] * 60 / Conductor.bpm  / 1000)
+		if note.has('time'):
+			time = note["time"]
+		else: time += Conductor.get_note_delta_seconds(note['delta'])
+		
 		if note['subtype'] != MIDI_MESSAGE_NOTE_ON:
 			continue
+		print("expected time: ", time)
+		
 		var event : BeatEvent = Conductor.add_event_to_track(time, note)
 		assert(event)
 		
@@ -79,9 +87,9 @@ func _get_notes_from_combo():
 		return combo.get_notes()
 
 func _get_notes_from_midi() -> Array[Variant]:
-	var next_beat : float = _get_next_beat()
+	var next_time : float = _get_next_time()
 	
-	var notes : Array[Variant] = Conductor.get_notes_in_range(next_beat, next_beat + 20)
+	var notes : Array[Variant] = Conductor.get_notes_in_range(next_time, next_time + 20)
 	notes = get_combo_from_main_midi(notes)
 	return notes
 
@@ -106,7 +114,14 @@ func get_combo_from_main_midi(notes : Array[Variant]) -> Array[Variant]:
 		found_combo.append(note)
 	return found_combo
 	
-func _get_next_beat() -> float:
-	var current_beat : float = Conductor.get_current_time() * Conductor.bpm / 60
-	var next_beat : float = Conductor.get_current_time() + (Conductor.time_signature.x - fmod(current_beat, Conductor.time_signature.x)) * 60 / Conductor.bpm
-	return next_beat
+func _get_next_time() -> float:
+	var current_time : float = Conductor.get_current_time()
+	var current_beat : float = current_time * Conductor.get_bpm() / 60
+	var next_beat = ceil(current_beat)
+	
+	# ensure minimum delay
+	var next_time : float = next_beat / Conductor.get_bpm() * 60
+	while next_time - current_time <= RuleSet.minimum_beat_delay:
+		next_time += 1 / Conductor.get_bpm() * 60
+	
+	return next_time

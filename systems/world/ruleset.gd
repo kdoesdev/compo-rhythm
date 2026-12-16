@@ -5,6 +5,7 @@ enum WindowStatus {APPROACHING, OPEN, CLOSED}
 
 const window_approaching_ms : float = 500
 const window_open_ms : float = 150
+const minimum_beat_delay : float = 1
 
 @export var telegraph_curve : Curve = null
 @export var telegraph_gradient : Gradient = null

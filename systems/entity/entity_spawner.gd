@@ -15,7 +15,10 @@ var spawned_index : int = SPAWNED_INDEX_START
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Conductor.song_started.connect(_initialize)
+	pass
 
+func _initialize():
 	section_cached = Conductor.get_section_idx()
 	Conductor.section_changed.connect(new_section)
 
@@ -27,7 +30,6 @@ func _ready() -> void:
 		return
 
 	_spawn_next()
-
 
 func _spawn_next():
 

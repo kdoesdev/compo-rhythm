@@ -12,7 +12,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	section_label.text = "Section: " + Conductor._current_section
-	section_index_label.text = "SectionIdx: " + str(Conductor._section_index)
+	section_label.text = "Section: " + Conductor.player._current_section
+	section_index_label.text = "SectionIdx: " + str(Conductor.player._section_index)
 	game_state_label.text = "GameState: " + str(Main._game_state)
 	pass
