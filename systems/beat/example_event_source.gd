@@ -9,7 +9,7 @@ func _ready() -> void:
 		queue_events()
 	else: Conductor.song_started.connect(queue_events)
 	
-func process_beat_event(event : BeatEvent, result : RuleSet.EventResult):
-	super(event, result)
+func process_beat_event(event : BeatEvent, result : RuleSet.EventResult, delta : float):
+	super(event, result, delta)
 	if events.is_empty():
 		queue_free()
