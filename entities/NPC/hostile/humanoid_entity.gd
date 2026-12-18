@@ -87,7 +87,7 @@ func _process(delta: float) -> void:
 	
 	var alphas : Array[float]
 	for event in events:
-		alphas.append(event.telegraph_alpha_raw)
+		alphas.append(event.telegraph_alpha_beat)
 	
 	material.set_shader_parameter('alphas', alphas)
 	material.set_shader_parameter('ring_count', alphas.size())

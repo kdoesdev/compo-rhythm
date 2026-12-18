@@ -8,6 +8,7 @@ const window_open_ms : float = 150
 const minimum_beat_delay : float = 1
 
 @export var telegraph_curve : Curve = null
+@export var telegraph_beat_curve : Curve = null
 @export var telegraph_gradient : Gradient = null
 
 var timing_windows_ms : Dictionary[float, EventResult] = {	

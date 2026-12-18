@@ -27,7 +27,14 @@ albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Resource" id="Resource_8tfyd"]
 script = ExtResource("9_20pc6")
-entity_specs = Array[ExtResource("11_5vvyt")]([ExtResource("10_20pc6"), ExtResource("10_20pc6"), ExtResource("10_20pc6")])
+entity_specs = Array[ExtResource("11_5vvyt")]([ExtResource("10_20pc6")])
+empty_grants_next_section = true
+metadata/_custom_type_script = "uid://tencdc1hbf0f"
+
+[sub_resource type="Resource" id="Resource_q6yya"]
+script = ExtResource("9_20pc6")
+entity_specs = Array[ExtResource("11_5vvyt")]([ExtResource("10_20pc6")])
+empty_grants_next_section = true
 metadata/_custom_type_script = "uid://tencdc1hbf0f"
 
 [sub_resource type="Resource" id="Resource_20pc6"]
@@ -147,7 +154,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.318434, 0, -21.498623)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.028083, 0, 1.8472075)
 script = ExtResource("10_wkp8b")
 spawn_spec = Dictionary[int, ExtResource("9_20pc6")]({
-0: SubResource("Resource_8tfyd")
+0: SubResource("Resource_8tfyd"),
+1: SubResource("Resource_q6yya")
 })
 metadata/_custom_type_script = "uid://bc242o0adstvm"
 
@@ -212,7 +220,7 @@ rotation = -1.5707964
 [node name="DebugSongDetailsVisual" parent="PostProcessLayer" unique_id=397375110 instance=ExtResource("11_c2ibq")]
 
 [node name="ExampleDisplacement" type="MeshInstance3D" parent="." unique_id=1791055838]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.485925, 0.5512767, 12.68279)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.446389, 0.5512767, -1.0235279)
 material_override = SubResource("ShaderMaterial_w1wmy")
 mesh = SubResource("PrismMesh_5vvyt")
 

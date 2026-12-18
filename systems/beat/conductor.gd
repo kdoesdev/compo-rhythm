@@ -22,7 +22,7 @@ class EventTiming:
 	func update_telegraph(alpha : float, raw_ms : float):
 		for event in events:
 			event.telegraph_alpha = alpha
-			event.telegraph_alpha_raw = 1 - (raw_ms / 1000)
+			event.telegraph_alpha_beat = RuleSet.telegraph_beat_curve.sample(raw_ms)
 		
 	func update_status(new_status : RuleSet.WindowStatus):
 		_status = new_status

@@ -1,73 +1,10 @@
 [gd_resource type="Resource" script_class="EventEntitySpec" format=3 uid="uid://bb2f6fn7i3wbo"]
 
-[ext_resource type="Script" uid="uid://iilviohproc2" path="res://entities/NPC/hostile/humanoid_entity.gd" id="1_7ie7i"]
+[ext_resource type="PackedScene" uid="uid://cran6pes5ikt0" path="res://entities/NPC/hostile/humanoid_entity.tscn" id="1_45uce"]
 [ext_resource type="Script" uid="uid://bn6m4hepmufrh" path="res://systems/entity/event_entity_spec.gd" id="1_pjyuc"]
-[ext_resource type="PackedScene" uid="uid://d0jud1gwvjjkp" path="res://entities/NPC/hostile/dissolvable.tscn" id="2_4d7yh"]
-[ext_resource type="Shader" uid="uid://c80s3p4vesk83" path="res://common/effects/dissolve.gdshader" id="3_oqpu1"]
-[ext_resource type="Texture2D" uid="uid://c46xvf1efpphd" path="res://common/effects/perlin_noise.png" id="4_6caed"]
-[ext_resource type="PackedScene" uid="uid://c16r7urmci7tf" path="res://systems/senses/sense_sight.tscn" id="5_tcvyr"]
-[ext_resource type="Shader" uid="uid://cmpw4drab6xew" path="res://common/effects/telegraph_radial.gdshader" id="6_l7q2v"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_71oa4"]
-resource_local_to_scene = true
-render_priority = 0
-shader = ExtResource("3_oqpu1")
-shader_parameter/wave_speed = 0.5
-shader_parameter/wave_height = 0.02
-shader_parameter/wave_scale = 1.0
-shader_parameter/sound_magnitude_intensity = Vector3(1, 1, 1)
-shader_parameter/displace_base = false
-shader_parameter/wave_displace_base = true
-shader_parameter/t = 0.0
-shader_parameter/albedo = Color(1, 1, 1, 1)
-shader_parameter/noise_tex = ExtResource("4_6caed")
-shader_parameter/noise_scale = 1.0
-shader_parameter/burn_size = 0.12999999709424
-shader_parameter/burn_emissive = 11.1999997720096
-shader_parameter/burn_color = Color(1, 0, 0, 1)
-shader_parameter/impact_position = Vector3(0.5, 0.965, 0)
-shader_parameter/custom_displace = 0.0
-shader_parameter/use_custom_displace = true
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_0xwtn"]
-resource_local_to_scene = true
-material = SubResource("ShaderMaterial_71oa4")
-height = 1.8
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_wrc7e"]
-resource_local_to_scene = true
-render_priority = 0
-shader = ExtResource("6_l7q2v")
-shader_parameter/strength = 1.0000000475
-shader_parameter/inner_color = Color(0, 0.92941177, 0, 1)
-shader_parameter/outer_color = Color(1, 0.36078432, 0, 1)
-shader_parameter/alphas = PackedFloat32Array()
-shader_parameter/ring_count = 8
-shader_parameter/ring_width = 0.01200000056999999
-shader_parameter/ring_offset = 0.0
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_41lsh"]
-resource_local_to_scene = true
-material = SubResource("ShaderMaterial_wrc7e")
-size = Vector2(5, 5)
-
-[sub_resource type="PackedScene" id="PackedScene_w0ksx"]
-_bundled = {
-"conn_count": 2,
-"conns": PackedInt32Array(2, 0, 14, 14, 2, 0, 0, 3, 0, 16, 15, 2, 0, 0),
-"editable_instances": [],
-"id_paths": [],
-"names": PackedStringArray("HostileHumanoid", "script", "mesh", "CharacterBody3D", "Dissolvable", "transform", "Sight", "fov", "NavigationAgent3D", "avoidance_enabled", "radius", "use_3d_avoidance", "Telegraph", "MeshInstance3D", "entity_sight_updated", "on_velocity_computed", "velocity_computed"),
-"node_count": 5,
-"node_ids": PackedInt32Array(1808762767, 1344224893, 1165751035, 535924759, 694122613),
-"node_paths": [],
-"nodes": PackedInt32Array(-1, -1, 3, 0, -1, 2, 1, 0, 1073741826, 1, 0, 0, 0, 2147483647, 4, 2, 2, 5, 3, 2, 4, 0, 0, 0, 2147483647, 6, 5, 2, 5, 6, 7, 7, 0, 0, 0, 8, 8, -1, 3, 9, 8, 10, 9, 11, 8, 0, 0, 0, 13, 12, -1, 2, 5, 3, 2, 10, 0),
-"variants": [ExtResource("1_7ie7i"), NodePath("Dissolvable"), ExtResource("2_4d7yh"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0), SubResource("CapsuleMesh_0xwtn"), ExtResource("5_tcvyr"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0), 360.0, true, 1.0, SubResource("PlaneMesh_41lsh")],
-"version": 3
-}
 
 [resource]
 script = ExtResource("1_pjyuc")
-entity = SubResource("PackedScene_w0ksx")
+entity = ExtResource("1_45uce")
 target_required = false
 metadata/_custom_type_script = "uid://bn6m4hepmufrh"

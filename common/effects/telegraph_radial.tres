@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c8kbjodgbrhfw"]
+
+[ext_resource type="Shader" uid="uid://cmpw4drab6xew" path="res://common/effects/telegraph_radial.gdshader" id="1_sy3r0"]
+[ext_resource type="Gradient" uid="uid://cxo11ai3uor6h" path="res://data/beat/telegraph_gradient.tres" id="2_128oo"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_41lsh"]
+gradient = ExtResource("2_128oo")
+
+[resource]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_sy3r0")
+shader_parameter/strength = 1.0000000475
+shader_parameter/gradient_texture = SubResource("GradientTexture1D_41lsh")
+shader_parameter/inner_color = Color(1, 1, 1, 1)
+shader_parameter/outer_color = Color(0, 0, 1, 1)
+shader_parameter/alphas = PackedFloat32Array(0.535)
+shader_parameter/ring_count = 8
+shader_parameter/ring_width = 0.030000001425
+shader_parameter/start_radius = 0.50000002375
