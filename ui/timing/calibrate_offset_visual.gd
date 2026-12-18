@@ -24,5 +24,5 @@ func _on_cancel_pressed() -> void:
 	offset_calibrator.queue_free()
 
 func _on_accept_pressed() -> void:
-	Conductor.note_offset = offset_calibrator.offset_ms
+	Conductor.note_offset = -offset_calibrator.offset_ms / 1000
 	offset_calibrator.queue_free()
