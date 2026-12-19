@@ -55,12 +55,13 @@ func show_result(event : BeatEvent, result : RuleSet.EventResult, _delta : float
 	if !events.has(event):
 		return
 	var event_visual : BeatEventVisual = events.get(event)
-	event_visual.show_result(result)
-	events.erase(event)
-	finished_events.get_or_add(event, event_visual)
-	await get_tree().create_timer(2).timeout
-	finished_events.erase(event)
-	event_visual.queue_free()
+	if event_visual:
+		event_visual.show_result(result)
+		events.erase(event)
+		finished_events.get_or_add(event, event_visual)
+		await get_tree().create_timer(2).timeout
+		finished_events.erase(event)
+		event_visual.queue_free()
 
 func update_time(_new_time : float, delta : float):
 	for event in finished_events:
