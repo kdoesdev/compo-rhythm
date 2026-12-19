@@ -34,6 +34,8 @@ class EventTiming:
 # all events that have been queued up [time][events]
 var _timings : Dictionary[float, EventTiming]
 
+
+var _cached_latency: float = AudioServer.get_output_latency()
 var note_offset : float = 0
 
 func _ready():
@@ -200,7 +202,7 @@ func get_beat_status(event_beat : float) -> RuleSet.WindowStatus:
 	return get_beat_status_from_ms(time_diff_ms)
 
 func get_time_diff_ms(event_beat: float) -> float:
-	return (event_beat - player.get_current_time()) * 1000
+	return (event_beat - player.get_current_time() + (get_audio_server_latency_ms() / 100)) * 1000
 
 func get_beat_status_from_ms(time_diff_ms : float) -> RuleSet.WindowStatus:
 	if abs(time_diff_ms) <= RuleSet.window_open_ms:
@@ -230,3 +232,6 @@ func _finish_event(event : BeatEvent, timing : float, timing_result : RuleSet.Ev
 
 func get_bpm() -> float:
 	return player.bpm
+
+func get_audio_server_latency_ms() -> float:
+	return _cached_latency
