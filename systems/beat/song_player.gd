@@ -70,7 +70,6 @@ func init(new_spec : SongSpec, new_main_track : AudioStreamPlayer):
 
 	bpm = 60000000.0/midi.tempo
 	bpm = ceil(bpm) if is_equal_approx(bpm, ceil(bpm)) else bpm
-	print(time_signature)
 
 
 	# link the AudioStreamPlayer in your scene

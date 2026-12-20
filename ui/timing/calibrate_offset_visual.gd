@@ -20,9 +20,7 @@ func _process(delta: float) -> void:
 
 
 func _on_cancel_pressed() -> void:
-	Conductor.note_offset = 0.0
-	offset_calibrator.queue_free()
+	offset_calibrator.cancel()
 
 func _on_accept_pressed() -> void:
-	Conductor.note_offset = -offset_calibrator.offset_ms / 1000
-	offset_calibrator.queue_free()
+	offset_calibrator.accept()

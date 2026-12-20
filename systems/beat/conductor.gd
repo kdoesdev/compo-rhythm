@@ -91,6 +91,8 @@ func _stop_song():
 	_timings.clear()
 	player.stop()
 
+func override_main_volume(new_db : float):
+	main_track.volume_db = new_db
 
 func unlock_section(section : int):
 	# Currently only the next section is supported for unlock
@@ -140,7 +142,6 @@ func attempt_events() -> float:
 		delta = get_time_diff_ms(timing)
 		if _timings[timing]._status != RuleSet.WindowStatus.OPEN:
 			continue
-		print("actual time: ", get_current_time() + delta / 1000)
 		var timing_result : RuleSet.EventResult = get_timing_result(timing)
 		for beat_event in _timings.get(timing).events as Array[BeatEvent]:
 			_finish_event(beat_event, timing, timing_result, delta)
@@ -172,19 +173,20 @@ func attempt_events() -> float:
 func process_beat():
 	for timing in _timings:
 		
+		var delta_raw : float = get_time_diff_ms_raw(timing)
 		var delta_signed : float = get_time_diff_ms(timing)
 		var delta : float = abs(delta_signed)
 		var new_status : RuleSet.WindowStatus = get_beat_status_from_ms(delta)
 		
 		var event_timing := _timings[timing]
-		var alpha : float = RuleSet.telegraph_curve.sample(delta)
-		event_timing.update_telegraph(alpha, delta_signed)
+		var alpha : float = RuleSet.telegraph_curve.sample(delta_raw - (get_audio_server_latency_ms() * 1000 + (get_process_delta_time() + note_offset) * 1000))
+		event_timing.update_telegraph(alpha, delta_raw - get_audio_server_latency_ms() * 1000 + (get_process_delta_time() + note_offset) * 1000)
 		
 		if event_timing._status == new_status:
 			continue
 		
 		event_timing.update_status(new_status)
-		if (new_status == RuleSet.WindowStatus.CLOSED && delta > 0):
+		if (new_status == RuleSet.WindowStatus.CLOSED && delta_signed < 0):
 			for event in event_timing.events:
 				_finish_event(event, timing, RuleSet.EventResult.MISSED, delta_signed)
 				#sound_hit_player.stream = sound_missed
@@ -202,7 +204,9 @@ func get_beat_status(event_beat : float) -> RuleSet.WindowStatus:
 	return get_beat_status_from_ms(time_diff_ms)
 
 func get_time_diff_ms(event_beat: float) -> float:
-	return (event_beat - player.get_current_time() + (get_audio_server_latency_ms() / 100)) * 1000
+	return (event_beat - player.get_current_time() - AudioServer.get_time_since_last_mix()) * 1000 - get_audio_server_latency_ms() 
+func get_time_diff_ms_raw(event_beat: float) -> float:
+	return (event_beat - player.get_current_time()) * 1000
 
 func get_beat_status_from_ms(time_diff_ms : float) -> RuleSet.WindowStatus:
 	if abs(time_diff_ms) <= RuleSet.window_open_ms:

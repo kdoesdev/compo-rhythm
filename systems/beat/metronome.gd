@@ -7,7 +7,7 @@ var _last_beat: float = -17  # 16 beat count-in
 
 
 func _process(_delta: float) -> void:
-	if not Conductor.playing:
+	if not Conductor.playing || Conductor.main_track.volume_db <= -80:
 		return
 
 	# Note that this implementation is flawed since every tick is rounded to the

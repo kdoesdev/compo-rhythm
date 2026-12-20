@@ -73,7 +73,6 @@ func queue_events():
 		
 		if note['subtype'] != MIDI_MESSAGE_NOTE_ON:
 			continue
-		print("expected time: ", time)
 		
 		var event : BeatEvent = Conductor.add_event_to_track(time, note)
 		assert(event)

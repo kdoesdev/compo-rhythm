@@ -22,8 +22,6 @@ func _initialize():
 	section_cached = Conductor.get_section_idx()
 	Conductor.section_changed.connect(new_section)
 
-	await get_tree().create_timer(1.0).timeout
-
 	assert(!spawn_spec.is_empty())
 
 	if spawn_spec.is_empty():

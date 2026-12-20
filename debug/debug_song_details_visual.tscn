@@ -32,3 +32,7 @@ horizontal_alignment = 2
 [node name="GameState" type="Label" parent="VBoxContainer" unique_id=1417806515]
 layout_mode = 2
 horizontal_alignment = 2
+
+[node name="Offset" type="Label" parent="VBoxContainer" unique_id=638913880]
+layout_mode = 2
+horizontal_alignment = 2

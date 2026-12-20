@@ -3,7 +3,7 @@ extends Node
 @export var spec : SongSpec = null
 
 var deltas : Array[float]
-var sample_size : int = 8
+var sample_size : int = 4
 var sample_idx : int = 0
 
 var last_timing : float = 0
@@ -12,7 +12,10 @@ var offset_ms : float = 0
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("acknowledge_beat"):
-		deltas[sample_idx] = Conductor.attempt_events()
+		var new_delta : float = Conductor.attempt_events()
+		if deltas.size() <= sample_idx:
+			deltas.append(new_delta)
+		else: deltas[sample_idx] = new_delta
 		sample_idx = (sample_idx + 1) % sample_size
 		
 		var sum : float = 0
@@ -28,10 +31,12 @@ func _ready() -> void:
 
 func start_calibration():
 	Conductor.setup(spec)
+	Conductor.override_main_volume(-80)
 	Conductor._play_song()
 	
 func finish_calibration():
 	Conductor._stop_song()
+	Conductor.override_main_volume(0)
 	Conductor._reset()
 	
 # func event_finished(event : BeatEvent, result : RuleSet.EventResult, delta : float):
@@ -40,5 +45,14 @@ func finish_calibration():
 # 	last_timing = event.time
 # 	offset_ms = delta
 
-func _exit_tree() -> void:
+func cancel():
+	Conductor.note_offset = 0.0
+	exit()
+	
+func accept():
+	Conductor.note_offset = offset_ms / 1000
+	exit()
+	
+func exit():
 	finish_calibration()
+	queue_free()
