@@ -22,3 +22,6 @@ mono_crash.*.json
 .vs/code
 .vscode/
 .idea/
+
+# Mac-specific ignores
+*.DS_STORE
