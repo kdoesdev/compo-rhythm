@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://doflslhdjeaxo"
-path="res://.godot/imported/line_hook.glb-d5e884b5e6749e4e9538665eabdfc6eb.scn"
+uid="uid://si4826chg5xd"
+path="res://.godot/imported/Hook_R.glb-a5413e3b988876fb39c8c6c10da6304c.scn"
 
 [deps]
 
-source_file="res://environment/lampy/line_hook.glb"
-dest_files=["res://.godot/imported/line_hook.glb-d5e884b5e6749e4e9538665eabdfc6eb.scn"]
+source_file="res://environment/lampydone/Hook_R.glb"
+dest_files=["res://.godot/imported/Hook_R.glb-a5413e3b988876fb39c8c6c10da6304c.scn"]
 
 [params]
 
