@@ -51,7 +51,6 @@ folder_colors={
 "res://debug/": "red",
 "res://entities/": "orange",
 "res://environment/": "green",
-"res://scripts/": "red",
 "res://sound/": "purple",
 "res://systems/": "pink",
 "res://test/": "gray",
