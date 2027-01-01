@@ -6,5 +6,4 @@
 [resource]
 script = ExtResource("1_pjyuc")
 entity = ExtResource("1_45uce")
-target_required = false
 metadata/_custom_type_script = "uid://bn6m4hepmufrh"
