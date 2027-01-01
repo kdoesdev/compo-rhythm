@@ -36,7 +36,6 @@ var _timings : Dictionary[float, EventTiming]
 
 
 var _cached_latency: float = AudioServer.get_output_latency()
-var note_offset : float = 0
 
 func _ready():
 	
@@ -57,6 +56,8 @@ func _process(_delta: float) -> void:
 	process_beat()
 
 func setup(new_spec : SongSpec):
+
+	print("note_offset: ", UserSettings.note_offset)
 
 	var stream_synced := AudioStreamSynchronized.new()
 	stream_synced.stream_count = new_spec.layers.size() + 1
@@ -80,7 +81,7 @@ func setup(new_spec : SongSpec):
 	player.time_changed.connect(_on_time_changed)
 	
 func _play_song():
-	player.note_offset = note_offset
+	player.note_offset = UserSettings.note_offset
 	player.play()
 	playing = true
 	song_started.emit()
@@ -179,8 +180,8 @@ func process_beat():
 		var new_status : RuleSet.WindowStatus = get_beat_status_from_ms(delta)
 		
 		var event_timing := _timings[timing]
-		var alpha : float = RuleSet.telegraph_curve.sample(delta_raw - (get_audio_server_latency_ms() * 1000 + (get_process_delta_time() + note_offset) * 1000))
-		event_timing.update_telegraph(alpha, delta_raw - get_audio_server_latency_ms() * 1000 + (get_process_delta_time() + note_offset) * 1000)
+		var alpha : float = RuleSet.telegraph_curve.sample(delta_raw - (get_audio_server_latency_ms() * 1000 + (get_process_delta_time() + UserSettings.note_offset) * 1000))
+		event_timing.update_telegraph(alpha, delta_raw - get_audio_server_latency_ms() * 1000 + (get_process_delta_time() + UserSettings.note_offset) * 1000)
 		
 		if event_timing._status == new_status:
 			continue

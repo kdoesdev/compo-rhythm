@@ -27,6 +27,7 @@ Conductor="*uid://dry8gufuf4jb"
 RuleSet="*uid://bomv4sd3jago7"
 Main="*uid://cs7ur432qjm7v"
 TrackAnalyzer="*uid://rwfdgpyn57lb"
+UserSettings="*uid://caosx2yvy0kvt"
 
 [debug_draw_3d]
 

@@ -25,8 +25,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	deltas.resize(8)
-	# Conductor.event_finished.connect(event_finished)
+	deltas.resize(sample_size)
 	start_calibration()
 
 func start_calibration():
@@ -38,19 +37,13 @@ func finish_calibration():
 	Conductor._stop_song()
 	Conductor.override_main_volume(0)
 	Conductor._reset()
-	
-# func event_finished(event : BeatEvent, result : RuleSet.EventResult, delta : float):
-# 	if event.time == last_timing:
-# 		return
-# 	last_timing = event.time
-# 	offset_ms = delta
 
 func cancel():
-	Conductor.note_offset = 0.0
 	exit()
-	
+
 func accept():
-	Conductor.note_offset = offset_ms / 1000
+	UserSettings.note_offset = offset_ms / 1000
+	UserSettings.save()
 	exit()
 	
 func exit():

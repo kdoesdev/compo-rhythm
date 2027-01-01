@@ -9,9 +9,6 @@ enum GameState {MAIN_MENU, SETUP, PLAY, FINISH}
 
 var _game_state : GameState
 
-# offset in ms applied to each beat attempt check
-var note_offset : float = 0
-
 # Called when the node enters the scene tree for t`he first time.
 func _ready() -> void:
 	Input.use_accumulated_input = false
@@ -43,11 +40,7 @@ func _move_to_state(new_state : GameState):
 
 func choose_song(spec : SongSpec):
 	Conductor.setup(spec)
-	
-	
-func set_note_offset(offset_ms : float):
-	note_offset = offset_ms
-	
+
 func go_to_level():
 	assert(_game_state == GameState.MAIN_MENU)
 	get_tree().change_scene_to_file("res://Main.tscn")
